@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مصعب صلاح | معرض الأعمال</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a designer's own showroom, confident and quiet around the work
+   IDEA the printed portfolio book itself: deep blue night spreads with the yellow burst mark
+   PICTURE a fanned stack of real spreads from his book over the yellow burst
+   COLOUR night navy ground, electric blue light, signal yellow accent, white ink
+   TYPE Alexandria display + IBM Plex Sans Arabic text, Bebas Neue for Latin numerals
+   LAYOUT laptop: name and offer one side, fanned spreads the other; phone: name, spreads, buttons */
+:root{color-scheme:dark;--bg:#0b1630;--bg2:#111f38;--card:#172a4d;--ink:#f4f6ff;--mute:#a9b4d6;--blue:#1d6bff;--yel:#e9b223;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic","Alexandria",system-ui,sans-serif;overflow-x:clip}
+:lang(en) body,html[lang=en] body{font-family:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Alexandria",sans-serif;line-height:1.4;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:60ch}
+.num{font-family:"Bebas Neue",sans-serif;letter-spacing:.02em}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(3,10,36,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Alexandria;font-weight:800}
+.logo img{width:34px;height:auto}
+.links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:99px;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink);background:var(--line)}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;font:600 14px Alexandria;cursor:pointer;min-height:40px}
+.lang:hover{border-color:var(--yel);color:var(--yel)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 15% 110%,#0a5cff 0,#0638b8 28%,transparent 62%),radial-gradient(60% 60% at 95% 0,#0b2a8a 0,transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;min-height:min(86svh,780px)}
+.hero h1{font-size:clamp(40px,5.4vw,72px);font-weight:800;line-height:1.45;letter-spacing:0}
+.hero h1 span{display:block}
+.hero h1 span+span{margin-top:.3em}
+html[lang=en] .hero h1 span+span{margin-top:0}
+html[lang=en] .hero h1{line-height:1.12;letter-spacing:-.02em}
+.kick{color:var(--yel);font:600 clamp(20px,2.4vw,28px) Alexandria;margin-bottom:14px}
+.hero p{font-size:18px;color:#d6defa;max-width:46ch;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;font:700 16px Alexandria;text-decoration:none;border:2px solid var(--yel);cursor:pointer}
+.btn.y{background:var(--yel);color:#081032}
+.btn.o{background:none;color:var(--ink);border-color:rgba(255,255,255,.35)}
+.btn:hover{transform:translateY(-2px)}.btn{transition:transform .2s}
+.stats{display:flex;gap:clamp(20px,4vw,44px);margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Bebas Neue";font-size:52px;line-height:1;color:var(--ink)}
+.stats small{color:var(--mute);font-size:14px}
+.stage{position:relative;aspect-ratio:1/.86;cursor:pointer;--mx:0;--my:0;-webkit-tap-highlight-color:transparent}
+.stage::before{content:"";position:absolute;left:50%;top:50%;width:70%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(233,178,35,.55),transparent 65%);opacity:0;scale:.4;transition:opacity .6s,scale .8s cubic-bezier(.2,.8,.2,1)}
+.burst{position:absolute;width:44%;left:28%;top:24%;z-index:0;opacity:.85;transform:scale(.75) rotate(-8deg);filter:drop-shadow(0 20px 40px rgba(0,0,0,.4));transition:transform .9s cubic-bezier(.3,1.5,.4,1),opacity .5s,filter .6s,z-index 0s .25s}
+.spread{position:absolute;width:70%;z-index:1;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:4px solid #fff;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s,translate .3s ease-out;translate:calc(var(--mx)*var(--d)) calc(var(--my)*var(--d))}
+.spread:nth-of-type(1){top:4%;right:0;transform:rotate(7deg);--d:18px}
+.spread:nth-of-type(2){top:30%;right:18%;transform:rotate(-5deg);--d:30px}
+.spread:nth-of-type(3){top:56%;right:4%;transform:rotate(3deg);--d:44px}
+.stage.open::before{opacity:1;scale:1.1}
+.stage.open .burst{z-index:3;opacity:1;transform:scale(1.35) rotate(0deg);filter:drop-shadow(0 0 40px rgba(233,178,35,.7)) drop-shadow(0 24px 40px rgba(0,0,0,.5));transition:transform .9s cubic-bezier(.3,1.5,.4,1),opacity .5s,filter .6s,z-index 0s .15s}
+.stage.open .spread{filter:brightness(.55) saturate(.8)}
+.stage.open .spread:nth-of-type(1){transform:translate(26%,-22%) rotate(16deg)}
+.stage.open .spread:nth-of-type(2){transform:translate(-38%,-2%) rotate(-14deg)}
+.stage.open .spread:nth-of-type(3){transform:translate(22%,26%) rotate(10deg)}
+.hint{position:absolute;bottom:-34px;left:0;right:0;text-align:center;color:var(--mute);font-size:13px;transition:opacity .4s}
+.stage.open .hint{opacity:0}
+@keyframes float{50%{translate:0 -14px}}
+/* work */
+#work{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Alexandria;cursor:pointer}
+.filters button:hover{color:var(--ink);border-color:rgba(255,255,255,.4)}
+.filters button[aria-pressed=true]{background:var(--yel);color:#081032;border-color:var(--yel)}
+.filters button i{font-style:normal;opacity:.7;margin-inline-start:6px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:var(--yel)}
+.card:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.card .im{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d1c50}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img,.card:focus-visible img{animation:pan 7s ease-in-out infinite alternate}
+@keyframes pan{0%{transform:scale(1.08) translate(3%,2%)}100%{transform:scale(1.22) translate(-4%,-3%)}}
+.card .im::after{content:attr(data-v);position:absolute;bottom:12px;inset-inline-end:12px;background:var(--yel);color:#081032;font:700 13px Alexandria;padding:7px 14px;border-radius:99px;opacity:0;translate:0 8px;transition:opacity .3s,translate .3s}
+.card:hover .im::after,.card:focus-visible .im::after{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.card:hover img{animation:none}}
+.cnt{position:absolute;top:10px;inset-inline-start:10px;background:var(--yel);color:#081032;font:700 12px Alexandria;font-style:normal;padding:4px 10px;border-radius:99px}
+.th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:34vh;overflow-y:auto}
+.th button{all:unset;cursor:pointer;border-radius:6px;overflow:hidden;aspect-ratio:4/3;outline:2px solid transparent;outline-offset:-2px;opacity:.6}
+.th button[aria-current=true]{outline-color:var(--yel);opacity:1}
+.th button:hover{opacity:1}
+.th img{width:100%;height:100%;object-fit:cover}
+.card .tx{padding:16px 18px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.card h3{font-size:17px;font-weight:600}
+.card small{color:var(--yel);font-size:13px;white-space:nowrap}
+.empty{color:var(--mute)}
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(1240px,96vw);width:100%;max-height:96svh}
+dialog::backdrop{background:rgba(2,6,22,.92);backdrop-filter:blur(6px)}
+.lb{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--bg2);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.lb .pic{background:#000;display:grid;place-items:center;max-height:88svh}
+.lb .pic img{max-height:88svh;width:100%;object-fit:contain}
+.lb .info{padding:28px;display:flex;flex-direction:column;gap:14px}
+.lb .info small{color:var(--yel);font-weight:600}
+.lb h3{font-size:26px}
+.lb p{color:var(--mute);margin:0}
+.lb .ctl{margin-top:auto;display:flex;gap:8px}
+.ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ic:hover{border-color:var(--yel);color:var(--yel)}
+.lb .count{color:var(--mute);font-size:14px;align-self:center;margin-inline-start:auto}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,70px);align-items:start}
+.about{background:radial-gradient(70% 90% at 0 50%,rgba(29,107,255,.22),transparent 70%),var(--bg2)}
+.about .wrap{align-items:start}
+.mk{position:relative;aspect-ratio:1;--mx:0;--my:0;perspective:1000px;margin-top:-20px}
+.cgrid{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(233,178,35,.38);stroke-width:1}
+.cgrid *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1) calc(var(--i)*.12s)}
+.cgrid .dash{stroke:rgba(255,255,255,.14);stroke-width:.8}
+.mk.in .cgrid *{stroke-dashoffset:0}
+.lgw{position:absolute;left:21%;top:21%;width:58%;aspect-ratio:1;transform:rotateX(calc(var(--my)*-12deg)) rotateY(calc(var(--mx)*12deg));transition:transform .4s ease-out}
+.lgo{width:100%;height:100%;object-fit:contain;opacity:0;scale:.9;filter:blur(14px);transition:opacity 1.1s .7s,scale 1.3s .7s cubic-bezier(.2,.8,.2,1),filter 1.1s .7s;filter:blur(14px) drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.mk.in .lgo{opacity:1;scale:1;filter:blur(0) drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.shine{position:absolute;inset:0;-webkit-mask:url(img/gx-mark.png) center/contain no-repeat;mask:url(img/gx-mark.png) center/contain no-repeat;background:linear-gradient(115deg,transparent 42%,rgba(255,250,220,.95) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:120% 0;pointer-events:none}
+.mk.in .shine{animation:shine 7s 1.8s infinite}
+@keyframes shine{0%{background-position:120% 0}22%,100%{background-position:-20% 0}}
+.mkcap{position:absolute;bottom:-2%;left:0;right:0;text-align:center;display:grid;gap:2px}
+.mkcap b{font:700 clamp(20px,2.2vw,26px) Alexandria;color:#fff}
+.mkcap span{font:400 17px "Bebas Neue";letter-spacing:.22em;color:var(--yel)}
+.tl{grid-column:1/-1;list-style:none;margin:8px 0 0;padding:16px 16px 10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;overflow:visible}
+@media(max-width:900px){.tl{grid-template-columns:repeat(6,170px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-16px}.tl::-webkit-scrollbar{display:none}}
+.tl li{position:relative;padding:36px 4px 0;scroll-snap-align:start;outline:none;cursor:default}
+.tl li::after{content:"";position:absolute;top:8px;inset-inline-start:0;inset-inline-end:-18px;height:2px;background:linear-gradient(to left,rgba(233,178,35,.35),var(--line))}
+html[lang=en] .tl li::after{background:linear-gradient(to right,rgba(233,178,35,.35),var(--line))}
+.tl li:last-child::after{inset-inline-end:0}
+.tl li::before{content:"";position:absolute;top:0;inset-inline-start:0;width:18px;height:18px;border-radius:50%;background:var(--yel);opacity:.25;z-index:1;transition:opacity .35s,scale .35s,box-shadow .35s}
+.tl li:hover::before,.tl li:focus-visible::before{opacity:1;scale:1.25;box-shadow:0 0 0 7px rgba(233,178,35,.18),0 0 26px 4px rgba(233,178,35,.65)}
+.tl time{display:block;color:var(--mute);font-size:13px;white-space:nowrap;transition:color .35s}
+.tl b{display:block;font-weight:600;margin-top:4px;transition:color .35s}
+.tl span{display:block;color:var(--mute);font-size:14px}
+.tl li:hover b,.tl li:focus-visible b,.tl li:hover time,.tl li:focus-visible time{color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{padding:6px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.chips span.k{border-color:var(--yel);color:var(--yel)}
+/* services */
+.svc{background:var(--yel);color:#081032}
+.svc .lead{color:#3a3410}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:34px}
+.s{background:#fff8dc;border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.s svg{width:48px;height:48px}
+.s h3{font-size:20px}
+.s p{margin:0;color:#4b4420;font-size:15px}
+/* logos */
+#logos{background:var(--bg)}
+#clients{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.lw{display:grid;gap:18px}
+#lw{grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:1100px){#lw{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){#lw{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.lg{position:relative;background:#fbfbfd;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.lg img{height:auto;max-width:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.lg span{position:absolute;inset-inline:0;bottom:0;padding:6px 8px;color:#43506b;font-size:12px;text-align:center;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(transparent,rgba(251,251,253,.96) 40%);opacity:0;translate:0 6px;transition:opacity .3s,translate .3s}
+.lg:hover,.lg:focus-visible{transform:translateY(-5px);box-shadow:0 18px 34px rgba(0,0,0,.35)}
+.lg:hover img,.lg:focus-visible img{transform:translateY(-8%) scale(.94)}
+.lg:hover span,.lg:focus-visible span{opacity:1;translate:0 0}
+.fl{background:transparent;overflow:visible;perspective:900px;display:block;cursor:pointer}
+.fl:hover,.fl:focus-visible{transform:none;box-shadow:none}
+.fc{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.fl:hover .fc,.fl:focus-visible .fc,.fl.on .fc{transform:rotateY(180deg)}
+.ff,.fb{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.ff{background:#fbfbfd;box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.fb{transform:rotateY(180deg);background:#13284f;border:1px solid rgba(233,178,35,.35);align-content:center;gap:8px;padding:10px;text-align:center}
+.fl .fb .sw{display:flex;justify-content:center;gap:6px}
+.fl .fb .sw i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.fl .fb b{font:600 13px Alexandria;color:#fff;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl .fb small{font:400 13px "Bebas Neue";letter-spacing:.08em;color:var(--yel);direction:ltr;white-space:nowrap}
+.fl:hover img,.fl:focus-visible img{transform:none}
+@media(prefers-reduced-motion:reduce){.fc{transform:none!important}.fb{transform:none;opacity:0;transition:opacity .3s!important}.fl:hover .fb,.fl:focus-visible .fb,.fl.on .fb{opacity:1}}
+@media(max-width:560px){.fl .fb .sw i{width:20px;height:20px}}
+.ph{background:transparent;border:2px dashed rgba(233,178,35,.4);text-decoration:none;color:var(--yel);text-align:center;font:600 14px Alexandria}
+.ph b{display:block;font:400 40px "Bebas Neue";line-height:1}
+.ph span{position:static;opacity:1;translate:none;background:none;color:var(--yel);white-space:normal;font-size:14px;padding:0}
+.ph:hover{border-style:solid;box-shadow:none;background:rgba(233,178,35,.08)}
+.mq{display:grid;gap:14px;direction:ltr;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.row{overflow:hidden;padding-block:8px}
+.trk{display:flex;gap:18px;width:max-content;animation:mq var(--t,80s) linear infinite}
+.rev .trk{animation-direction:reverse}
+.row:hover .trk,.row:focus-within .trk{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
+.mc{flex:none;width:200px;aspect-ratio:20/11}
+.mc:hover,.mc:focus-visible{transform:scale(1.05);box-shadow:0 0 0 3px var(--yel)}
+@media(max-width:560px){.mc{width:150px}.trk{gap:12px}@keyframes mq{to{transform:translateX(calc(-50% - 6px))}}}
+@media(prefers-reduced-motion:reduce){.mq{-webkit-mask:none;mask:none}.trk{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.trk .dup{display:none}}
+.lnote{color:var(--mute);font-size:14px;margin:18px 0 0}
+/* contact */
+.contact{background:radial-gradient(80% 120% at 100% 100%,#0a5cff 0,transparent 60%),var(--bg)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px)}
+.cl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.cl a,.cl div{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(255,255,255,.03)}
+.cl a:hover{border-color:var(--yel)}
+.ci{width:26px;height:26px;flex:none;color:var(--yel)}
+.cl small{display:block;color:var(--mute);font-size:13px}
+.cl bdi{font-weight:600;direction:ltr;unicode-bidi:isolate}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yel);border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+.note{color:var(--mute);font-size:13px;margin:0}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:10px}.stage{max-width:560px;width:100%;margin:0 auto}.about .wrap,.contact .wrap{grid-template-columns:1fr}.mk{max-width:420px;width:100%;margin:0 auto}.lb{grid-template-columns:1fr}.lb .info{padding:18px}}
+@media(max-width:600px){.links{display:none}.hero h1{font-size:44px}.stats b{font-size:42px}.lb .pic img{max-height:50svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="burst" viewBox="-100 -100 200 200"><path fill="currentColor" d="M0-96C14-96 20-62 30-55S70-80 80-70 55-38 60-26 100-14 100 0 64 14 60 26 90 60 80 70 40 46 30 55 14 96 0 96-20 62-30 55-70 80-80 70-55 38-60 26-100 14-100 0-64-14-60-26-90-60-80-70-40-46-30-55-14-96 0-96Z"/></symbol>
+</defs></svg>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="img/gx-mark.png" alt="GX"><span data-t="brand">جي اكس للتصميم والفنون</span></a>
+  <div class="links">
+    <a href="#about" data-t="nAbout">نبذة عني</a><a href="#logos" data-t="nLogos">الشعارات</a><a href="#work" data-t="nWork">الأعمال</a><a href="#services" data-t="nSvc">الخدمات</a><a href="#clients" data-t="nClients">عملاؤنا</a><a href="#contact" data-t="nContact">تواصل</a>
+  </div>
+  <button class="lang" id="lang" type="button">English</button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <div class="kick" data-t="hName">مصعب صلاح سليمان</div>
+    <h1><span data-t="hT1">أصمم هويات</span><span data-t="hT2">تُرى وتُتذكّر</span></h1>
+    <p data-t="hLead">مصمم جرافيك ومبدع بصري منذ 2010. هويات بصرية وحملات سوشيال ميديا ومطبوعات لشركات ومؤسسات في السعودية والسودان، من الفكرة حتى تراها على أرض الواقع.</p>
+    <div class="btns"><a class="btn y" href="#work" data-t="cWork">شاهد أعمالي</a><a class="btn o" href="#contact" data-t="cTalk">ابدأ مشروعك</a></div>
+    <div class="stats">
+      <div><b class="num" data-to="15" data-p="+">+15</b><small data-t="sYears">سنة خبرة</small></div>
+      <div><b class="num" data-to="56" data-p="+">+56</b><small data-t="sClients">شعار وعلامة تجارية</small></div>
+      <div><b class="num" data-to="70" data-p="+">+70</b><small data-t="sWorks">عمل في المعرض</small></div>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <img class="burst" src="img/gx-mark.png" alt="">
+    <span class="hint" data-t="hint">مرّر المؤشر أو المس الصور</span>
+    <img class="spread" src="img/t/p16.jpg" alt="">
+    <img class="spread" src="img/t/p7.jpg" alt="">
+    <img class="spread" src="img/t/p20.jpg" alt="">
+  </div>
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <div class="mk" id="mk" aria-hidden="true">
+    <svg class="cgrid" viewBox="0 0 400 400"><polygon pathLength="1" style="--i:0" points="200,24 376,200 200,376 24,200"/><polygon pathLength="1" style="--i:1" points="200,64 336,200 200,336 64,200"/><circle pathLength="1" style="--i:2" cx="200" cy="200" r="96"/><circle pathLength="1" style="--i:3" cx="200" cy="200" r="150"/><line class="dash" pathLength="1" style="--i:4" x1="0" y1="200" x2="400" y2="200"/><line class="dash" pathLength="1" style="--i:4" x1="200" y1="0" x2="200" y2="400"/><line class="dash" pathLength="1" style="--i:5" x1="40" y1="40" x2="360" y2="360"/><line class="dash" pathLength="1" style="--i:5" x1="360" y1="40" x2="40" y2="360"/></svg>
+    <div class="lgw"><img class="lgo" src="img/gx-mark.png" alt=""><i class="shine"></i></div>
+    <div class="mkcap"><b>جي اكس للتصميم والفنون</b><span>GX DESIGN &amp; ART PRODUCTION</span></div>
+  </div>
+  <div>
+    <h2 data-t="aTitle">نبذة عني</h2>
+    <p class="lead" data-t="aP1">مصمم جرافيك ومبدع بصري بخبرة تزيد عن 15 عامًا في مجال التصميم والإعلان. بدأت رحلتي المهنية عام 2010، وعملت منذ ذلك الحين على تطوير هويات بصرية وحملات تسويقية ومشاريع إبداعية لعدد من الشركات والمؤسسات في السودان والمملكة العربية السعودية.</p>
+    <p class="lead" data-t="aP2">أمتلك خبرة في العمل مع شركات الدعاية والإعلان والمطابع ووكالات التسويق، وهدفي تقديم أعمال تترك انطباعًا قويًا وتساعد العلامات التجارية على الظهور بأفضل صورة ممكنة.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="logos"><div class="wrap">
+  <div class="head"><div><h2 data-t="lTitle">نماذج من الشعارات</h2><p class="lead" data-t="lLead">شعارات صممتها لعلامات في قطاعات مختلفة، من التقنية إلى العطور والأغذية.</p></div></div>
+  <div class="lw" id="lw"></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><div><h2 data-t="wTitle">أعمال تركت أثرًا</h2><p class="lead" data-t="wLead">اضغط على أي عمل لعرضه بحجم كامل، واستخدم الأسهم للتنقل بين الأعمال.</p></div></div>
+  <div class="filters" id="filters" role="toolbar"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<dialog id="dlg" aria-label="عرض العمل">
+  <div class="lb">
+    <div class="pic"><img id="dImg" alt=""></div>
+    <div class="info">
+      <small id="dCat"></small>
+      <h3 id="dTitle"></h3>
+      <p id="dDesc"></p>
+      <div class="th" id="dTh"></div>
+      <div class="ctl">
+        <button class="ic" id="dPrev" type="button" aria-label="السابق">›</button>
+        <button class="ic" id="dNext" type="button" aria-label="التالي">‹</button>
+        <span class="count" id="dCount"></span>
+        <button class="ic" id="dClose" type="button" aria-label="إغلاق">✕</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+
+<section class="band svc" id="services"><div class="wrap">
+  <h2 data-t="vTitle">كيف أساعد علامتك التجارية</h2>
+  <p class="lead" data-t="vLead">من الشعار الأول حتى اللوحة المعلّقة على الواجهة، بأسلوب واحد متّسق.</p>
+  <div class="sg" id="svcs"></div>
+</div></section>
+
+
+<section class="band" id="clients"><div class="wrap">
+  <div class="head"><div><h2 data-t="kTitle">عملاؤنا</h2><p class="lead" data-t="kLead">شركات ومؤسسات في السعودية والسودان وقطر والإمارات وسلطنة عمان والولايات المتحدة ومصر وثقت بعملنا.</p></div></div>
+  <div class="mq" id="cw"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2 data-t="ctTitle">لنصنع شيئًا يليق بعلامتك</h2>
+    <p class="lead" data-t="ctLead">أخبرني عن مشروعك وسأرد عليك بخطة وتكلفة واضحة.</p>
+    <ul class="cl">
+      <li><a href="https://wa.me/966510507797"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><small data-t="ctPhone">واتساب / جوال</small><bdi>+966 510 507 797</bdi></span></a></li>
+      <li><a href="mailto:mosabsalah153@gmail.com"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg><span><small data-t="ctMail">البريد الإلكتروني</small><bdi>mosabsalah153@gmail.com</bdi></span></a></li>
+      <li><a href="https://www.instagram.com/gxdesinger/"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M17.5 6.5h0"/></svg><span><small>Instagram</small><bdi>@gxdesinger</bdi></span></a></li>
+      <li><a href="https://www.behance.net/mosabsalahgx"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h5a3 3 0 0 1 0 6H3zM3 12h6a3 3 0 0 1 0 6H3zM14 14h7a3.5 3.5 0 1 0-1 3M15 7h5"/></svg><span><small>Behance</small><bdi>behance.net/mosabsalahgx</bdi></span></a></li>
+      <li style="display:none"><div><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><small data-t="ctSoc">على منصات التواصل</small><bdi>mosab Gx Design</bdi></span></div></li>
+    </ul>
+  </div>
+  <form id="frm">
+    <label for="fName"><span data-t="fName">اسمك</span><input id="fName" required autocomplete="name"></label>
+    <label for="fType"><span data-t="fType">نوع المشروع</span><select id="fType"></select></label>
+    <label for="fMsg"><span data-t="fMsg">تفاصيل المشروع</span><textarea id="fMsg"></textarea></label>
+    <a class="btn y" id="fSend" href="https://wa.me/966510507797" data-t="fSend">أرسل عبر واتساب</a>
+    <p class="note" data-t="fNote">يفتح الزر واتساب برسالة جاهزة تحمل ما كتبته هنا.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span style="display:flex;align-items:center;gap:10px"><img src="img/gx-mark.png" alt="" style="width:28px">© 2026 GX Design &amp; Art · Musab Salah</span><span style="display:flex;gap:16px"><a href="https://www.instagram.com/gxdesinger/">Instagram</a><a href="https://www.behance.net/mosabsalahgx">Behance</a></span><a href="#top" data-t="fTop">العودة للأعلى ↑</a></div></footer>
+
+<script>
+{
+const CATS=[
+ ["all","الكل","All"],["brand","هوية بصرية","Branding"],["social","سوشيال ميديا","Social media"],["info","إنفوجرافيك","Infographics"],["occ","مناسبات","Occasions"],["print","مطبوعات","Print"],["real","من التصميم إلى الواقع","Design to reality"]];
+const W=[
+ ["inj-01","brand","إنجازات التقنية: دليل الهوية","Injazat Technology: brand guidelines","دليل هوية كامل: فلسفة الشعار، الألوان، الخطوط، النمط، الأيقونات وتطبيقات القرطاسية والسيارة والمكتب.","A full brand book: logo concept, colours, type, pattern, icons and applications on stationery, vehicle and office.",["inj-01","inj-02","inj-03","inj-04","inj-05","inj-06","inj-07","inj-08","inj-09","inj-10","inj-11","inj-12","inj-13","inj-14","inj-15","inj-16","inj-17","inj-18","inj-19"]],
+ ["mib-1","brand","ميبانو","Mibano","شعار بالخط العربي واللاتيني وتطبيقاته على القرطاسية والتغليف.","Arabic and Latin wordmark applied to stationery and packaging.",["mib-1","mib-2","mib-3","mib-4"]],
+ [17,"brand","مجموعة شعارات","Logo collection","مختارات من الشعارات لعلامات في قطاعات مختلفة.","Selected logos for brands across many sectors."],
+ [7,"brand","التويجري للسباقات","Altwijri Racing","شعار وهوية كاملة: قرطاسية، ملابس، أعلام وتغليف سيارة.","Logo and full identity: stationery, apparel, flags and vehicle wrap."],
+ [8,"brand","مركز القلم للخدمات الصحفية","Al-Qalam Center for Press Services","شعار بالخط العربي بنسخه الأفقية والرأسية والأحادية، مع تطبيقاته.","Arabic lettering logo in horizontal, stacked and mono versions, with applications."],
+ [9,"brand","أبو أفنان لمعدات التعدين","Abu Afnan Mining Equipment","هوية متكاملة تشمل اللافتات والزي الموحد والمطبوعات والهدايا.","Complete identity across signage, uniforms, print and merchandise."],
+ [10,"brand","صناع الرياضة","Sports Makers","شعار وقرطاسية: بطاقات أعمال، مظاريف، ختم ودفتر.","Logo and stationery: business cards, envelopes, stamp and notebook."],
+ [11,"brand","شركة المثال الشاملة","Al-Mithal Comprehensive Company","شعار مع شبكة الإنشاء ونظام ألوان متعدد.","Logo with construction grid and a multi-colour system."],
+ [12,"brand","رويال ليفل للتجارة العامة","Royal Level General Trading","هوية تمتد من البطاقات إلى الزي والحاويات والمكتب.","Identity spanning cards, uniforms, containers and office."],
+ [13,"brand","جوبا سكاي للخدمات اللوجستية","Juba Sky Logistics","هوية حمراء جريئة على القرطاسية والأسطول والواجهة.","A bold red identity on stationery, fleet and storefront."],
+ [14,"brand","كليك للخدمات العامة","Click for Public Services","شعار ثنائي اللغة مع نمط بصري وتطبيقات.","Bilingual logo with a pattern system and applications.",[14,"click-2"]],
+ [15,"brand","متجر سفن جرين","Seven Green Store","هوية متجر إلكتروني: تغليف، واجهة، موقع وزي.","E-store identity: packaging, storefront, website and uniform."],
+ [16,"brand","رانو كريم للعناية بالبشرة","Rano Cream Skin Care","هوية ناعمة لمنتجات العناية: عبوات وأكياس ومنشورات.","A soft identity for skin care: packs, bags and posts."],
+ [19,"social","حملة أجهزة إلكترونية","Electronics campaign","سلسلة منشورات فيسبوك لمنتجات تقنية ومكيفات.","A Facebook post series for tech products and air conditioners."],
+ [20,"social","عزنا بطبعنا: اليوم الوطني","National Day: Our Pride","حملة اليوم الوطني السعودي بأسلوب موحد.","A unified Saudi National Day campaign."],
+ [21,"social","منشورات متنوعة","Mixed social posts","تصاميم لمناسبات وجهات مختلفة على إنستغرام.","Instagram designs for various clients and occasions."],
+ [22,"social","حملة مطعم","Restaurant campaign","منشورات أطباق بألوان شهية وهوية ثابتة.","Dish posts with appetising colour and a steady identity."],
+ [23,"social","عروض المطعم على فيسبوك","Restaurant offers on Facebook","سلسلة عروض لوجبات المشويات.","An offers series for grilled meals."],
+ [24,"social","عطاء يبقى أثره","Giving that lasts","حملة توعوية لجمعية خيرية.","Awareness campaign for a charity."],
+ [25,"social","منشورات توعوية","Awareness posts","سلسلة منشورات بطابع هادئ على الجوال.","A calm post series shown on mobile."],
+ [26,"social","إتش دي لوكس للعطور","H De Luxe Perfumes","عرض اليوم الوطني: ثلاثة عطور بسعر واحد.","National Day offer: three perfumes for one price."],
+ [27,"social","إعلانات اليوم الوطني","National Day ads","تصاميم بانورامية مستوحاة من العمارة السعودية.","Panoramic designs inspired by Saudi architecture."],
+ [28,"social","هدايا اليوم الوطني","National Day gifts","إعلانات باقات وهدايا بأجواء احتفالية.","Festive ads for bouquets and gifts."],
+ [29,"social","إعلان سيارة: عزنا بأصالتنا","Car ad: Proud of our roots","إعلان بصري لسيارة في مشهد تراثي.","A car ad set in a heritage scene."],
+ [30,"social","حملة الهدايا","Gifts campaign","منشورات لمتجر هدايا بألوان دافئة.","Posts for a gift store in warm colours."],
+ [31,"social","منتجات غذائية","Food products","سلسلة منتجات: زيت سمسم، طحينة، دقيق وغيرها.","Product series: sesame oil, tahini, flour and more."],
+ [32,"info","إنفوجرافيك رياضي","Sports infographics","تقارير بصرية لأرقام ومواسم رياضية.","Visual reports for sports figures and seasons."],
+ [33,"info","إنفوجرافيك الرعاية الرياضية","Sports sponsorship infographics","أرقام وتحديات قطاع الرياضة بأسلوب مقروء.","Sports-sector figures and challenges made readable."],
+ [34,"occ","تهاني الأعياد","Eid greetings","بطاقات تهنئة للموظفين في المناسبات.","Greeting cards for employees on occasions."],
+ [35,"occ","تهاني رمضان والعيد","Ramadan and Eid greetings","سلسلة تهاني بالخط العربي لشركة FG Sports.","Arabic calligraphy greetings for FG Sports."],
+ [37,"print","الاتحاد السعودي للألعاب الأولمبية","Saudi Olympic Federation","تصميم وإخراج كتيب الاتحاد.","Design and layout of the federation's booklet."],
+ [38,"print","الاتحاد السعودي للألعاب الأولمبية: الصفحات الداخلية","Saudi Olympic Federation: inner pages","إخراج الصفحات الداخلية بنظام شبكي ملون.","Inner pages laid out on a colourful grid system."],
+ [39,"print","ملفات تعريفية للشركات","Company profiles","ملفات تعريفية وبطاقات لشركات مقاولات وخدمات.","Profiles and cards for contracting and service firms."],
+ [40,"print","مجلات وإصدارات ثقافية","Magazines and publications","الكلية التقنية بالمذنب وصحيفة السوقي الشهرية.","Technical College in Al-Muthnib and Al-Suki Monthly."],
+ [41,"print","مطبوعات متنوعة","Print collection","قوائم طعام، بروشورات ورول أب.","Menus, brochures and roll-ups."],
+ [42,"print","مطبوعات متنوعة 2","Print collection 2","فلايرات، بطاقات ولافتات افتتاح.","Flyers, cards and opening signs."],
+ [43,"print","ملف تعريفي لشركة","Company profile","تصميم ملف تعريفي كامل بطابع أزرق هادئ.","A full company profile in calm blue.",[43,"am-1","am-2","am-3","am-4"]],
+ ["jawaher-flyer","print","مدارس جواهر الرياض العالمية","Jawahir Al-Riyadh International Schools","فلاير إعلاني للتسجيل في المدارس.","Admissions flyer for the schools."],
+ [44,"print","يلو وهنقرستيشن","Yelo and HungerStation","مطبوعات ومنتجات ترويجية للعلامتين.","Promotional print and merchandise for both brands."],
+ [45,"print","نادي الوحدة السعودي","Al-Wahda Saudi Club","صناديق هدايا ومنتجات ترويجية للنادي.","Gift boxes and merchandise for the club."],
+ [47,"real","منطقة مشجعي كأس العالم 2022","World Cup Fan Zone 2022","تصاميم بيئية نُفذت في موقع الفعالية.","Environmental graphics produced on site."],
+ [48,"real","من التصميم إلى الواقع","From design to reality","لوحات ومنتجات وتغليف سيارات منفذة فعليًا.","Signs, products and vehicle wraps actually produced."],
+ [49,"real","خلفيات الملاعب الرياضية","Sports field backdrops","تصميم خلفيات الرعاة للملاعب.","Sponsor backdrops for sports fields."],
+ [50,"real","دروع وجوائز","Trophies and awards","تصميم دروع تكريم بالخط العربي.","Award trophies with Arabic lettering."]];
+const LOGOS=[
+ ["gihanna","جيهانا بيوتي","Gihanna Beauty"],["marama","مرامي","Marama"],["naifa-mufreh","نايفة مفرح للدواجن","Naifa Mufreh Poultry"],["takaful","تكافل أهل الخير","Takaful Ahl Alkhir"],["rano-cream","رانو كريم","Rano Cream"],["alsaraj","السراج المنير","Alsaraj Almunir"],["outdoor","أوت دور للإنتاج","OutDoor Production"],["lujain","لجين للهدايا","Lujain Gift"],["lcok-tech","لكوك تك","LCOK Tech"],["eman","إيمان","Eman"],["alfal-alsamah","الفال السمح للعطور","Al-Fal Al-Samah Perfumes"],["daghareer","دغارير","Daghareer"],["alqurashi","القرشي","Al-Qurashi"],["codex","كودكس","Codex"],
+ ["seven-green","سفن جرين","Seven Green"],["royal-level","رويال ليفل للتجارة العامة","Royal Level General Trading"],["juba-sky","جوبا سكاي للخدمات اللوجستية","Juba Sky Logistics"],["click","كليك للخدمات العامة","Click Public Services"],["dahab","دهب","Dahab"],["mibano","ميبانو","Mibano"],["musab-photography","مصعب للتصوير","Musab Photography"]];
+const PAL={"gihanna": ["#f3388c", "#fd6eb1", "#c26b92"], "marama": ["#000000", "#f55b2b", "#d27e63"], "naifa-mufreh": ["#ec2030", "#2b8046", "#5da377"], "takaful": ["#14aba1", "#c3383c", "#53c5be"], "rano-cream": ["#d557a1", "#f186c5"], "alsaraj": ["#262262", "#53abd0", "#e0d172"], "outdoor": ["#0f75bc", "#000000", "#5f9dc9"], "lujain": ["#173956", "#6d238d", "#cd0a8c"], "lcok-tech": ["#0a243a", "#3ebaea", "#6ca1ba"], "eman": ["#a51e5d", "#e51973", "#a161a1"], "alfal-alsamah": ["#512773", "#fade08"], "daghareer": ["#231f20", "#514e4e"], "alqurashi": ["#1e1810", "#787470"], "codex": ["#050708", "#3e56a1", "#a9abb3"], "seven-green": ["#13a89e", "#f2692a"], "royal-level": ["#0c2d40", "#0f77bf"], "juba-sky": ["#9d1c20"], "click": ["#174b74", "#157fac"], "dahab": ["#000000"], "mibano": ["#00799e"], "musab-photography": ["#000000"]};
+const CLIENTS=[
+ ["yelo","يلو","Yelo"],["hdeluxe","إتش دي لوكس للعطور","H De Luxe Perfume"],["arkan","أركان عمان","Arkan Oman"],["amanji","أمانجي للسفر والسياحة","Amanji Travel & Tourism"],["sudan-scouts","جمعية الكشافة السودانية","Sudan Scouts Association"],["fdl","دوري الدرجة الأولى","First Division League"],["fg-sports","FG Sports","FG Sports"],["al-wehda","نادي الوحدة","Al-Wehda Club"],["fan-destination","Fan Destination","Fan Destination"],["injazat","إنجازات التقنية","Injazat Technology"],["click","كليك للخدمات العامة","Click Public Services"],["seven-green","سفن جرين","Seven Green"],["juba-sky","جوبا سكاي للخدمات اللوجستية","Juba Sky Logistics"],["badr-alhabib","بدر الحبيب للاستثمار العقاري","Badr Al-Habib Real Estate"],["bukairiya","غرفة البكيرية","Bukairiya Chamber"],["jav","جاف","JAV"],["jowan","جوان","Jowan"],["wigroup","مجموعة المبادرات النسائية","WI Group"],["alkhayal","الخيال للدعاية والإعلان","Alkhayal Advertising"],["bayt-alwalaem","مطعم ومطبخ بيت الولائم","Bayt Alwalaem Restaurant"],["healthy-vibes","هيلثي فايبز","Healthy Vibes"],["sudashot","سوداشوت","Sudashot"],["blue-cheetah","بلو شيتا كافيه","Blue Cheetah Cafe"],["outdoor","أوت دور للإنتاج","OutDoor Production"],["lujain","لجين للهدايا","Lujain Gift"],["takaful","تكافل أهل الخير","Takaful Ahl Alkhir"],["gihanna","جيهانا بيوتي","Gihanna Beauty"],["hisham","هشام لكاميرات المراقبة","Hisham Surveillance"],["jawaher","جواهر الرياض التعليمية","Jawaher Al-Riyadh Educational"],["dawa","جمعية الدعوة والإرشاد","Da\'wa & Guidance Society"],["abu-afnan","أبو أفنان","Abu Afnan"]];
+const EXP=[["منظمة صناع الحياة","Life Makers Organization","مصمم جرافيك ومصور","Graphic designer, photographer","2013 – 2015"],["ميدياس للإعلان","Mediaus Advertising","مصمم جرافيك","Graphic designer","2015 – 2016"],["صحيفة الأحداث","Al-Akhdath Newspaper","مصور فيديو، مصمم، مونتير","Videographer, designer, editor","2016 – 2018"],["وكالة الخيال للإعلان","Alkhayal Advertising Agency","مصمم جرافيك","Graphic designer","2018 – 2020"],["وكالة جاف للإعلان","JAV Advertising Agency","مصمم جرافيك","Graphic designer","2020 – 2022"],["FG Sports","FG Sports","مصمم جرافيك","Graphic designer","2022 – الآن|2022 – now"]];
+const SK=[["Adobe Photoshop",1],["Adobe Illustrator",1],["Adobe InDesign",1],["تصميم الجرافيك|Graphic design"],["تصميم السوشيال ميديا|Social media design"],["كتابة المحتوى|Copywriting"],["التفكير الإبداعي|Creative thinking"],["العمل الجماعي|Teamwork"],["إدارة الوقت|Time management"]];
+const SV=[["M8 40 24 8l16 32M14 28h20","الهوية البصرية","Brand identity","شعار ونظام ألوان وخطوط وتطبيقات على كل ما يلمسه عميلك.","Logo, colour and type system, applied to every touchpoint."],["M6 10h36v22H18l-8 8v-8H6z","تصاميم السوشيال ميديا","Social media design","حملات ومنشورات ثابتة الأسلوب للمناسبات والعروض.","Consistent campaigns and posts for occasions and offers."],["M10 6h22l8 8v28H10zM16 22h18M16 30h18","المطبوعات والإخراج","Print and layout","ملفات تعريفية، مجلات، بروشورات وقوائم طعام جاهزة للطباعة.","Profiles, magazines, brochures and menus ready to print."],["M6 38V20M18 38V10M30 38V24M42 38V14","الإنفوجرافيك","Infographics","تحويل الأرقام والتقارير إلى صفحات واضحة تُقرأ بسرعة.","Turning figures and reports into clear, quick reads."],["M6 18h36v20H6zM14 18v-6h20v6M24 26v4","التنفيذ على أرض الواقع","Production design","لوحات، تغليف سيارات، خلفيات فعاليات ودروع.","Signage, vehicle wraps, event backdrops and trophies."],["M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z","تصاميم المناسبات","Occasion design","تهاني الأعياد واليوم الوطني بهوية علامتك.","Eid and National Day greetings in your brand's style."]];
+const T={
+ en:{brand:"GX Design & Art",nLogos:"Logos",nWork:"Work",nClients:"Clients",lTitle:"Logo samples",lLead:"Logos I designed for brands across many sectors, from tech to perfume and food.",kTitle:"Our clients",kLead:"Companies and organisations in Saudi Arabia, Sudan, Qatar, the UAE, Oman, the United States and Egypt that trusted our work.",hint:"Hover or tap the images",nAbout:"About",nSvc:"Services",nContact:"Contact",hName:"Musab Salah Suliman",hT1:"I design identities",hT2:"people see and remember",hLead:"Graphic designer and visual creative since 2010. Brand identities, social campaigns and print for companies in Saudi Arabia and Sudan, from the first idea to the finished sign on the street.",cWork:"See my work",cTalk:"Start a project",sYears:"years of experience",sClients:"logos and brands",sWorks:"works in this gallery",wTitle:"Work that left a mark",wLead:"Click any piece to view it full size, and use the arrows to move between works.",pCap:"Musab Salah Suliman · مصعب صلاح",aTitle:"About me",aP1:"Graphic designer and visual creative with over 15 years of experience in branding, advertising and marketing design. Since 2010 I have worked with companies and organisations in Sudan and Saudi Arabia, creating visual identities, social media campaigns and creative solutions.",aP2:"I have worked with advertising agencies, printers and marketing firms. My goal is work that leaves a strong impression and helps brands look their very best.",vTitle:"How I help your brand",vLead:"From the first logo to the sign on the storefront, in one consistent style.",ctTitle:"Let's make something worthy of your brand",ctLead:"Tell me about your project and I'll reply with a clear plan and price.",ctPhone:"WhatsApp / phone",ctMail:"Email",ctSoc:"On social media",fName:"Your name",fType:"Project type",fMsg:"Project details",fSend:"Send via WhatsApp",fNote:"The button opens WhatsApp with a message holding what you typed here.",fTop:"Back to top ↑"},ar:{}};
+const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-t]").forEach(e=>T.ar[e.dataset.t]=e.textContent);
+let L="ar",cat="all",list=[],cur=0;
+try{L=localStorage.getItem("ms-lang")||"ar"}catch(e){}
+const pick=s=>{const p=String(s).split("|");return L==="en"&&p[1]?p[1]:p[0]};
+const catName=c=>{const r=CATS.find(x=>x[0]===c);return L==="en"?r[2]:r[1]};
+function renderFilters(){
+  $("#filters").innerHTML=CATS.map(c=>{const n=c[0]==="all"?W.length:W.filter(w=>w[1]===c[0]).length;return `<button type="button" data-c="${c[0]}" aria-pressed="${c[0]===cat}">${L==="en"?c[2]:c[1]}<i>${n}</i></button>`}).join("");
+}
+const isrc=(x,z)=>`img/${z}/${typeof x==="number"?"p"+x:x}.jpg`;
+const imgs=w=>w[6]||[w[0]];
+function renderGrid(){
+  list=W.filter(w=>cat==="all"||w[1]===cat);
+  $("#grid").innerHTML=list.map((w,i)=>`<button class="card" type="button" data-i="${i}"><div class="im" data-v="${L==="en"?"View work":"شاهد العمل"}"><img src="${isrc(w[0],"t")}" alt="${L==="en"?w[3]:w[2]}" loading="lazy">${imgs(w).length>1?`<em class="cnt">${imgs(w).length} ${L==="en"?"images":"صورة"}</em>`:""}</div><div class="tx"><h3>${L==="en"?w[3]:w[2]}</h3><small>${catName(w[1])}</small></div></button>`).join("");
+}
+function renderAbout(){
+  $("#tl").innerHTML=EXP.map(e=>`<li tabindex="0"><time>${pick(e[4])}</time><b>${L==="en"?e[1]:e[0]}</b><span>${L==="en"?e[3]:e[2]}</span></li>`).join("");
+  $("#chips").innerHTML=SK.map(s=>`<span class="${s[1]?"k":""}">${pick(s[0])}</span>`).join("");
+  $("#svcs").innerHTML=SV.map(s=>`<div class="s"><svg viewBox="0 0 48 48" fill="none" stroke="#081032" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="${s[0]}"/></svg><h3>${L==="en"?s[2]:s[1]}</h3><p>${L==="en"?s[4]:s[3]}</p></div>`).join("");
+  $("#fType").innerHTML=CATS.slice(1).map(c=>`<option>${L==="en"?c[2]:c[1]}</option>`).join("");
+}
+const fit=img=>{const b=img.closest(".lg");if(img.closest(".ff")){}if(!b||!img.naturalWidth)return;const W=b.classList.contains("mc")?20:4,H=b.classList.contains("mc")?11:3,r=img.naturalWidth/img.naturalHeight;let w=Math.sqrt(.3*W*H*r);if(w>.8*W)w=.8*W;if(w/r>.62*H)w=.62*H*r;img.style.width=(w/W*100).toFixed(1)+"%"};
+document.addEventListener("load",e=>{if(e.target.tagName==="IMG")fit(e.target)},true);
+function renderLogos(){
+  const nm=l=>L==="en"?l[2]:l[1];
+  const tile=(l,c="",x="")=>`<div class="lg ${c}" tabindex="0"${l[3]?` style="background:${l[3]}"`:""}${x}><img src="img/logos/${l[0]}.png" alt="${nm(l)}" loading="lazy"><span>${nm(l)}</span></div>`;
+  const ph=`<a class="lg ph" href="#contact"><span><b>+</b>${L==="en"?"Your logo next?":"شعارك القادم؟"}</span></a>`;
+  const flip=l=>{const p=PAL[l[0]]||[];return `<div class="lg fl" tabindex="0" aria-label="${nm(l)}"><div class="fc"><div class="ff"${l[3]?` style="background:${l[3]}"`:""}><img src="img/logos/${l[0]}.png" alt="${nm(l)}" loading="lazy"></div><div class="fb"><div class="sw">${p.map(c=>`<i style="background:${c}"></i>`).join("")}</div><b>${nm(l)}</b><small>${p.join("  ").toUpperCase()}</small></div></div></div>`};
+  $("#lw").innerHTML=LOGOS.map(flip).join("")+ph.repeat((8-LOGOS.length%8)%8);
+  const h=Math.ceil(CLIENTS.length/2),rows=[CLIENTS.slice(0,h),CLIENTS.slice(h)];
+  $("#cw").innerHTML=rows.map((r,k)=>`<div class="row${k?" rev":""}"><div class="trk" style="--t:${r.length*5}s">${r.map(l=>tile(l,"mc")).join("")}${r.map(l=>tile(l,"mc dup",' aria-hidden="true" tabindex="-1"')).join("")}</div></div>`).join("");
+  document.querySelectorAll(".lg img").forEach(i=>{if(i.complete)fit(i)});
+}
+let sub=0;
+function showImg(k){const w=list[cur],a=imgs(w);sub=(k+a.length)%a.length;const im=$("#dImg");im.src=isrc(a[sub],"w");im.alt=L==="en"?w[3]:w[2];
+  $("#dTh").querySelectorAll("button").forEach((b,n)=>b.setAttribute("aria-current",n===sub));
+  $("#dCount").textContent=a.length>1?`${sub+1} / ${a.length}`:`${cur+1} / ${list.length}`;
+  if(a[sub+1]!==undefined)new Image().src=isrc(a[sub+1],"w");}
+function show(i){
+  cur=(i+list.length)%list.length;const w=list[cur],a=imgs(w);
+  $("#dCat").textContent=catName(w[1]);$("#dTitle").textContent=L==="en"?w[3]:w[2];$("#dDesc").textContent=L==="en"?w[5]:w[4];
+  $("#dTh").innerHTML=a.length>1?a.map((x,n)=>`<button type="button" data-n="${n}" aria-label="${n+1}"><img src="${isrc(x,"t")}" alt="" loading="lazy"></button>`).join(""):"";
+  showImg(0);
+}
+$("#dTh").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showImg(+b.dataset.n)});
+function setLang(l){
+  L=l;try{localStorage.setItem("ms-lang",l)}catch(e){}
+  const h=document.documentElement;h.lang=l;h.dir=l==="en"?"ltr":"rtl";
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=T[l][e.dataset.t];if(v)e.textContent=v});
+  $("#lang").textContent=l==="en"?"العربية":"English";
+  document.title=l==="en"?"Musab Salah | Portfolio":"مصعب صلاح | معرض الأعمال";
+  $("#dPrev").textContent=l==="en"?"‹":"›";$("#dNext").textContent=l==="en"?"›":"‹";
+  renderFilters();renderGrid();renderAbout();renderLogos();updSend();
+}
+function updSend(){
+  const n=$("#fName").value.trim(),t=$("#fType").value,m=$("#fMsg").value.trim();
+  const txt=L==="en"?`Hello Musab, I'm ${n||"..."}. I'd like a ${t} project.\n${m}`:`مرحبًا مصعب، معك ${n||"..."}. أرغب في مشروع: ${t}.\n${m}`;
+  $("#fSend").href="https://wa.me/966510507797?text="+encodeURIComponent(txt);
+}
+
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;renderFilters();renderGrid()});
+const dlg=$("#dlg");
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;show(+c.dataset.i);dlg.showModal()});
+const step=d=>{const a=imgs(list[cur]);if(a.length>1&&sub+d>=0&&sub+d<a.length)showImg(sub+d);else show(cur+d)};
+$("#dPrev").onclick=()=>step(-1);$("#dNext").onclick=()=>step(1);$("#dClose").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("keydown",e=>{const fwd=L==="en"?"ArrowRight":"ArrowLeft",back=L==="en"?"ArrowLeft":"ArrowRight";if(e.key===fwd)step(1);if(e.key===back)step(-1)});
+let sx=0;$("#dImg").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("#dImg").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step((d<0)===(L==="en")?1:-1)});
+$("#lw").addEventListener("pointerup",e=>{const f=e.target.closest(".fl");if(f&&e.pointerType!=="mouse"){document.querySelectorAll(".fl.on").forEach(x=>x!==f&&x.classList.remove("on"));f.classList.toggle("on")}});
+$("#lang").onclick=()=>setLang(L==="en"?"ar":"en");
+$("#frm").addEventListener("input",updSend);$("#frm").addEventListener("submit",e=>e.preventDefault());
+setLang(L);
+const st=$("#stage"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+st.addEventListener("mouseenter",()=>st.classList.add("open"));
+st.addEventListener("mouseleave",()=>{st.classList.remove("open");st.style.setProperty("--mx",0);st.style.setProperty("--my",0)});
+st.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse")st.classList.toggle("open")});
+const par=(el,e)=>{const r=el.getBoundingClientRect();el.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5).toFixed(3));el.style.setProperty("--my",((e.clientY-r.top)/r.height-.5).toFixed(3))};
+const mk=$("#mk");
+if(!rm){st.addEventListener("mousemove",e=>par(st,e));mk.addEventListener("mousemove",e=>par(mk,e));mk.addEventListener("mouseleave",()=>{mk.style.setProperty("--mx",0);mk.style.setProperty("--my",0)})}
+const io=("IntersectionObserver" in window)&&!rm?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.35}):null;
+if(io)io.observe(mk);else mk.classList.add("in");
+
+if(!rm)document.querySelectorAll(".stats b[data-to]").forEach(b=>{const to=+b.dataset.to,pre=b.dataset.p||"",t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(to*(1-(1-k)**3));b.textContent=pre+v;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+}
+</script>
+</body>
+</html>
