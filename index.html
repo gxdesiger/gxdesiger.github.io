@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مصعب صلاح | معرض الأعمال</title>
+<title>جي اكس للتصميم والفنون | GX Design</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -444,7 +446,7 @@ function setLang(l){
   const h=document.documentElement;h.lang=l;h.dir=l==="en"?"ltr":"rtl";
   document.querySelectorAll("[data-t]").forEach(e=>{const v=T[l][e.dataset.t];if(v)e.textContent=v});
   $("#lang").textContent=l==="en"?"العربية":"English";
-  document.title=l==="en"?"Musab Salah | Portfolio":"مصعب صلاح | معرض الأعمال";
+  document.title=l==="en"?"GX Design & Art | Musab Salah":"جي اكس للتصميم والفنون | GX Design";
   $("#dPrev").textContent=l==="en"?"‹":"›";$("#dNext").textContent=l==="en"?"›":"‹";
   renderFilters();renderGrid();renderAbout();renderLogos();updSend();
 }
